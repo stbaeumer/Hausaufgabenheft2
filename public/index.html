@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hausaufgabenheft</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Login-Bereich -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h1>📚 Hausaufgabenheft</h1>
+      <p>Bitte gib deinen Benutzernamen ein, um fortzufahren.</p>
+      <input type="text" id="username-input" placeholder="Benutzername" autofocus />
+      <button id="login-btn">Anmelden</button>
+    </div>
+  </div>
+
+  <!-- Haupt-App -->
+  <div id="app" class="hidden">
+    <header>
+      <h1>📚 Hausaufgabenheft</h1>
+      <div class="user-info">
+        Angemeldet als: <strong id="display-username"></strong>
+        <button id="logout-btn" class="btn-small">Abmelden</button>
+      </div>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" data-view="new">➕ Neue Hausaufgabe</button>
+      <button class="nav-btn" data-view="manage">📋 Verwalten</button>
+      <button class="nav-btn" data-view="overdue">⚠️ Überfällig</button>
+    </nav>
+
+    <main>
+
+      <!-- View: Neue Hausaufgabe -->
+      <section id="view-new" class="view">
+        <h2>Neue Hausaufgabe erstellen</h2>
+        <form id="new-hw-form">
+          <div class="form-group">
+            <label for="fach">Fach *</label>
+            <input type="text" id="fach" placeholder="z.B. Mathematik" required />
+          </div>
+          <div class="form-group">
+            <label for="thema">Thema *</label>
+            <input type="text" id="thema" placeholder="z.B. Bruchrechnung" required />
+          </div>
+          <div class="form-group">
+            <label for="beschreibung">Beschreibung / Aufgabe</label>
+            <textarea id="beschreibung" placeholder="Was ist zu tun?" rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="faelligkeit">Fälligkeit *</label>
+            <input type="date" id="faelligkeit" required />
+          </div>
+          <button type="submit" class="btn-primary">Hausaufgabe speichern</button>
+        </form>
+      </section>
+
+      <!-- View: Verwalten -->
+      <section id="view-manage" class="view hidden">
+        <h2>Hausaufgaben verwalten</h2>
+        <div id="manage-list" class="hw-list">
+          <p class="empty-msg">Keine Hausaufgaben vorhanden.</p>
+        </div>
+      </section>
+
+      <!-- View: Überfällig -->
+      <section id="view-overdue" class="view hidden">
+        <h2>Überfällige Hausaufgaben</h2>
+        <div id="overdue-list" class="hw-list">
+          <p class="empty-msg">Keine überfälligen Hausaufgaben. 🎉</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: Bearbeiten -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Hausaufgabe bearbeiten</h2>
+      <form id="edit-hw-form">
+        <input type="hidden" id="edit-id" />
+        <div class="form-group">
+          <label for="edit-fach">Fach *</label>
+          <input type="text" id="edit-fach" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-thema">Thema *</label>
+          <input type="text" id="edit-thema" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-beschreibung">Beschreibung / Aufgabe</label>
+          <textarea id="edit-beschreibung" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="edit-faelligkeit">Fälligkeit *</label>
+          <input type="date" id="edit-faelligkeit" required />
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Speichern</button>
+          <button type="button" id="cancel-edit" class="btn-secondary">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast-Benachrichtigung -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
